@@ -1,7 +1,7 @@
 # CS212 – Project 140: Sports Equipment Inspection System
 
 A menu-driven C++ console program, written in the same style as the CS212 labs.
-Everything is in **one file**: `Source_Code/main.cpp`. No STL containers are used (no `std::stack`, `std::queue`, `std::list`, `std::map`).
+The source under `Source_Code/` is split by responsibility. No STL containers are used (no `std::stack`, `std::queue`, `std::list`, `std::map`).
 
 | Structure | Role (from the project list) | Lab it follows |
 |---|---|---|
@@ -15,19 +15,36 @@ Everything is in **one file**: `Source_Code/main.cpp`. No STL containers are use
 ```
 CS212_Project140_Sports_Equipment_Inspection/
   README.md          <- this file
-  Source_Code/       <- main.cpp
+  Source_Code/       <- menu, inspection workflow, and data structures
   Report/            <- project report (.docx and .pdf)
   Screenshots/       <- put your labeled screenshots here
   Tests/             <- test cases
   Study_Guide.md     <- for the team: how to explain everything in the discussion
 ```
 
-## How to compile and run (Visual Studio)
-1. File → New → Project → **Empty Project (C++)**.
-2. Right-click **Source Files** → Add → Existing Item → choose `main.cpp`.
-3. Press **Ctrl + F5**.
+## Source files
 
-(Command line: `g++ main.cpp -o inspection` then run `inspection`.)
+| Files | Responsibility |
+|---|---|
+| `main.cpp` | Menu and command dispatch |
+| `InspectionSystem.cpp/.h` | Equipment and inspection workflows that use multiple structures |
+| `EquipmentList.cpp/.h` | Equipment records, name search, and sorting |
+| `EquipmentIndex.cpp/.h` | BST lookup by equipment ID and traversals |
+| `InspectionQueue.cpp/.h` | FIFO queue for pending inspections |
+| `InspectionHistory.cpp/.h` | LIFO history for displaying and undoing inspections |
+
+## Build and run
+
+From the repository root, with a C++17 compiler:
+
+```sh
+g++ -std=c++17 -Wall Source_Code/EquipmentIndex.cpp Source_Code/EquipmentList.cpp Source_Code/InspectionHistory.cpp Source_Code/InspectionQueue.cpp Source_Code/InspectionSystem.cpp Source_Code/main.cpp -o inspection
+```
+
+Run `./inspection` on Linux/macOS or `.\inspection.exe` in Windows PowerShell.
+
+- **VS Code** — Open the repository folder and run the **Run project** task. It builds the program first.
+- **Visual Studio** — Create an empty C++ project, add all six `.cpp` files from `Source_Code/` as existing items, and build with C++17 or newer. Use **Ctrl + F5** to run.
 
 ## 2-minute demo
 1. `17` load sample data → `6` display all.

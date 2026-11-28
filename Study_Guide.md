@@ -1,7 +1,7 @@
 # Study Guide – Project 140 (read before the discussion)
 
 > The guidelines say every member may be asked about **their own part AND the whole design**.
-> Every function in `main.cpp` follows the code from our labs, so if you studied the labs, you already know it.
+> The data structure implementations in `Source_Code/` follow the lab algorithms. See the suggested split below for the files to review.
 
 ---
 
@@ -48,7 +48,7 @@ Sort (14)      -> sortLinkedList() swaps node data -> then BST pointers are upda
 ## 5. Code explanations you must know
 
 **Stack (Lab 2)** – array `stackArr[100]`, `top = -1` means empty.
-`push`: `top++; stackArr[top] = value;` · `pop`: return `stackArr[top]`, then `top--` · full when `top == n - 1` · size = `top + 1`.
+`push`: `top++; stackArr[top] = value;` · `pop`: return `stackArr[top]`, then `top--` · full when `top == capacity - 1` · size = `top + 1`.
 (We called the array `stackArr` because the name `stack` clashes with C++'s built-in `std::stack`.)
 
 **Queue (Lab 3)** – array `queueArr[5]`, `front = rear = -1` means empty.
@@ -110,16 +110,16 @@ Postorder (Left-Right-Root): 20 40 30 60 80 70 50
 5. **Pop when empty?** "Stack Underflow! Nothing to undo."
 6. **Worst case of BST search?** O(n), when keys are inserted in sorted order.
 7. **Which traversal is sorted?** Inorder.
-8. **Where are duplicate IDs handled?** `addEquipment` → `search(root, id)` before inserting.
+8. **Where are duplicate IDs handled?** `addEquipment` → `equipmentIndex::findRecord(id)` before inserting.
 9. **What does `getSuccessor` do?** Goes right once, then left as far as possible = smallest key in the right subtree.
 10. **Why delete from BST before the list?** The BST node points to the list node.
 
 ## 9. Suggested split
 | Member | Part |
 |---|---|
-| 1 | Linked List functions |
-| 2 | BST functions (insert, search, delete 3 cases, traversals) |
-| 3 | Queue functions + send/inspect workflow |
-| 4 | Stack functions + undo |
-| 5 | Sort + Big-O + report |
-| 6 | Main menu, `readNumber`, testing + screenshots |
+| 1 | Linked List in `EquipmentList.cpp/.h` |
+| 2 | BST in `EquipmentIndex.cpp/.h` |
+| 3 | Queue in `InspectionQueue.cpp/.h` and the send/inspect workflow in `InspectionSystem.cpp` |
+| 4 | Stack in `InspectionHistory.cpp/.h` and undo in `InspectionSystem.cpp` |
+| 5 | Sort in `EquipmentList.cpp`, BST link refresh in `InspectionSystem.cpp`, Big-O, and report |
+| 6 | Menu in `main.cpp`, `readNumber` in `InspectionSystem.cpp`, testing, and screenshots |
